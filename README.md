@@ -38,3 +38,21 @@ src/
 │   └── Update.jsx   # Form to edit existing records by ID (PUT)
 ├── App.jsx          # Main layout, routing, and theme toggle state
 └── App.css          # Custom styling and dark mode overrides
+```
+
+---
+
+## 🖥️ Run Locally
+```bash
+git clone https://github.com/siddharthjohare/05-CRUD-operations.git
+cd 05-CRUD-operations
+npm install
+npm run dev
+```
+
+---
+
+## 🔧 Future Improvements
+- Move the MockAPI base URL to a `.env` file
+- Replace browser alerts with toast notifications
+- Add search and filter options on the Read table
