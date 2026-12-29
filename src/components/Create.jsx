@@ -35,7 +35,11 @@ const Create = () => {
         </Link>
       </div>
 
-      <form onSubmit={handleSubmit}>
+      <form
+        onSubmit={handleSubmit}
+        className="mx-auto"
+        style={{ maxWidth: "550px" }}
+      >
         <div className="mb-3">
           <label className="form-label">Name</label>
           <input
