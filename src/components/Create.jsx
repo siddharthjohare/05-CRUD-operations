@@ -8,19 +8,19 @@ const Create = () => {
   const [email, setEmail] = useState("");
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
-    console.log(name, email);
-    console.log("handleSubmit called");
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    axios
-      .post("https://69fae77488a7af0ecca7e85e.mockapi.io/crud", {
+    try {
+      await axios.post("https://69fae77488a7af0ecca7e85e.mockapi.io/crud", {
         name: name,
         email: email,
-      })
-      .then(() => {
-        alert("Data Added Successfully");
-        navigate("/read");
       });
+      alert("Data Added Successfully");
+      navigate("/read");
+    } catch (err) {
+      console.log(err);
+      alert("Something went wrong. Please try again.");
+    }
   };
 
   return (

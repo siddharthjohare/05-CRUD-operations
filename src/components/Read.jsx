@@ -1,35 +1,36 @@
 import React from "react";
 import axios from "axios";
 import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const Read = () => {
   const [data, setData] = useState([]);
-  const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  function getData() {
-    axios
-      .get("https://69fae77488a7af0ecca7e85e.mockapi.io/crud")
-      .then((res) => {
-        console.log(res.data);
-        console.log("getData called");
-        setData(res.data);
-      });
-  }
-  function handleDelete(id) {
-    axios
-      .delete(`https://69fae77488a7af0ecca7e85e.mockapi.io/crud/${id}`)
-      .then(() => {
-        getData();
-      });
+  async function getData() {
+    try {
+      setLoading(true);
+      setError("");
+      const res = await axios.get("https://69fae77488a7af0ecca7e85e.mockapi.io/crud");
+      setData(res.data);
+    } catch (err) {
+      console.log(err);
+      setError("Data load nahi ho paya. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   }
 
-  // Store data in LocalStorage so it can be accessed by the Update component.
-  const setToLocalStorage = (id, name, email) => {
-    localStorage.setItem("id", id);
-    localStorage.setItem("name", name);
-    localStorage.setItem("email", email);
-  };
+  async function handleDelete(id) {
+    try {
+      await axios.delete(`https://69fae77488a7af0ecca7e85e.mockapi.io/crud/${id}`);
+      getData(); // delete ke baad list refresh
+    } catch (err) {
+      console.log(err);
+      alert("Delete nahi ho paya. Please try again.");
+    }
+  }
 
   // Component load hote hi chalega
   useEffect(() => {
@@ -39,6 +40,8 @@ const Read = () => {
   return (
     <>
       <div>
+        {loading && <p>Loading...</p>}
+        {error && <p style={{ color: "red" }}>{error}</p>}
         <table className="table">
           <thead>
             <tr>
@@ -59,19 +62,8 @@ const Read = () => {
                   <td>{eachData.name}</td>
                   <td>{eachData.email}</td>
                   <td>
-                    <Link to="/update">
-                      <button
-                        className="btn btn-primary"
-                        onMouseDown={() =>
-                          setToLocalStorage(
-                            eachData.id,
-                            eachData.name,
-                            eachData.email,
-                          )
-                        }
-                      >
-                        Edit
-                      </button>
+                    <Link to={`/update/${eachData.id}`}>
+                      <button className="btn btn-primary">Edit</button>
                     </Link>
                   </td>
                   <td>

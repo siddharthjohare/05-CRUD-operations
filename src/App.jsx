@@ -39,13 +39,13 @@ function App() {
       <BrowserRouter>
         <Routes>
           {/* Create Page */}
-          <Route exact path="/" element={<Create />} />
+          <Route path="/" element={<Create />} />
 
           {/* Read Page */}
-          <Route exact path="/read" element={<Read />} />
+          <Route path="/read" element={<Read />} />
 
           {/* Update Page */}
-          <Route exact path="/update" element={<Update />} />
+          <Route path="/update/:id" element={<Update />} />
         </Routes>
       </BrowserRouter>
     </div>
