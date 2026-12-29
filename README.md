@@ -19,6 +19,13 @@ A responsive CRUD application built with **React.js**, **Vite**, **React Router*
 
 ---
 
+## 🔄 How it Works
+1. **Create (`/`):** Users submit a form which sends an Axios `POST` request to save a new record on MockAPI.
+2. **Read (`/read`):** On load, `useEffect` fetches all records via `GET` and displays them in a table with loading/error states and delete (`DELETE`) buttons.
+3. **Update (`/update/:id`):** Clicking Edit opens the record's form pre-filled with existing data, and submitting sends a `PUT` request to update it.
+
+---
+
 ## 📦 Tech Stack
 - **Frontend:** React.js (Functional Components & Hooks)
 - **Routing:** React Router DOM
