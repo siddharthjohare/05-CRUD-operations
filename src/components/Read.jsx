@@ -12,7 +12,9 @@ const Read = () => {
     try {
       setLoading(true);
       setError("");
-      const res = await axios.get("https://69fae77488a7af0ecca7e85e.mockapi.io/crud");
+      const res = await axios.get(
+        "https://69fae77488a7af0ecca7e85e.mockapi.io/crud",
+      );
       setData(res.data);
     } catch (err) {
       console.log(err);
@@ -24,7 +26,9 @@ const Read = () => {
 
   async function handleDelete(id) {
     try {
-      await axios.delete(`https://69fae77488a7af0ecca7e85e.mockapi.io/crud/${id}`);
+      await axios.delete(
+        `https://69fae77488a7af0ecca7e85e.mockapi.io/crud/${id}`,
+      );
       getData(); // delete ke baad list refresh
     } catch (err) {
       console.log(err);
@@ -40,8 +44,12 @@ const Read = () => {
   return (
     <>
       <div>
-        {loading && <p>Loading...</p>}
-        {error && <p style={{ color: "red" }}>{error}</p>}
+        {loading && (
+          <div className="d-flex justify-content-center align-items-center my-4 text-warning">
+            <div className="spinner-border me-2" role="status"></div>
+            <strong>Loading data...</strong>
+          </div>
+        )}
         <table className="table">
           <thead>
             <tr>
@@ -80,9 +88,17 @@ const Read = () => {
           </tbody>
         </table>
         {/* Create Page Button */}
-        <Link to="/">
-          <button className="btn btn-primary">Create</button>
-        </Link>
+        <div className="d-flex justify-content-between align-items-center m-2">
+          <h2>Read Operation</h2>
+          <div className="d-flex gap-2">
+            <Link to="/">
+              <button className="btn btn-outline-secondary">Back</button>
+            </Link>
+            <Link to="/">
+              <button className="btn btn-secondary">Create</button>
+            </Link>
+          </div>
+        </div>
       </div>
     </>
   );
