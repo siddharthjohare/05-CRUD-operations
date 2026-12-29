@@ -35,7 +35,6 @@ const Read = () => {
     }
   }
 
-  // Component load hote hi chalega
   useEffect(() => {
     getData();
   }, []);
@@ -43,18 +42,7 @@ const Read = () => {
   return (
     <>
       <div>
-        {/* Heading aur Back / Create Buttons ab Table ke upar */}
-        <div className="d-flex justify-content-between align-items-center m-2">
-          <h2>Read Operation</h2>
-          <div className="d-flex gap-2">
-            <Link to="/">
-              <button className="btn btn-outline-secondary">Back</button>
-            </Link>
-            <Link to="/">
-              <button className="btn btn-secondary">Create</button>
-            </Link>
-          </div>
-        </div>
+        <h2 className="m-2">Read Operation</h2>
 
         {/* Error Message */}
         {error && (
@@ -107,6 +95,16 @@ const Read = () => {
             </tbody>
           </table>
         )}
+
+        {/* Back aur Create Buttons neeche Right side me */}
+        <div className="d-flex justify-content-end gap-2 m-2">
+          <Link to="/">
+            <button className="btn btn-outline-secondary">Back</button>
+          </Link>
+          <Link to="/">
+            <button className="btn btn-secondary">Create</button>
+          </Link>
+        </div>
       </div>
     </>
   );

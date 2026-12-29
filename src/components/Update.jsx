@@ -3,14 +3,13 @@ import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
 const Update = () => {
-  const { id } = useParams(); // URL se id: /update/:id
+  const { id } = useParams();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const navigate = useNavigate();
 
-  // Page khulte hi us id ka record API se laao (localStorage ki zaroorat nahi)
   useEffect(() => {
-    async function getUser() {
+    const fetchData = async () => {
       try {
         const res = await axios.get(
           `https://69fae77488a7af0ecca7e85e.mockapi.io/crud/${id}`,
@@ -19,18 +18,25 @@ const Update = () => {
         setEmail(res.data.email);
       } catch (err) {
         console.log(err);
-        alert("User data load nahi ho paya.");
+        alert("Data load nahi ho paya. Please try again.");
       }
-    }
-    getUser();
+    };
+    fetchData();
   }, [id]);
 
   const handleUpdate = async (e) => {
     e.preventDefault();
+    if (!name.trim() || !email.trim()) {
+      alert("Please enter both Name and Email!");
+      return;
+    }
     try {
       await axios.put(
         `https://69fae77488a7af0ecca7e85e.mockapi.io/crud/${id}`,
-        { name: name, email: email },
+        {
+          name: name,
+          email: email,
+        },
       );
       alert("Data Updated Successfully");
       navigate("/read");
@@ -42,9 +48,21 @@ const Update = () => {
 
   return (
     <>
-      <h2>Update</h2>
+      {/* Top Heading */}
+      <div className="d-flex justify-content-between m-2">
+        <h2>Update</h2>
 
-      <form onSubmit={handleUpdate}>
+        {/* Button to navigate back to the Read page */}
+        <Link to="/read">
+          <button className="btn btn-secondary">Back</button>
+        </Link>
+      </div>
+
+      <form
+        onSubmit={handleUpdate}
+        className="mx-auto"
+        style={{ maxWidth: "750px" }}
+      >
         <div className="mb-3">
           <label className="form-label">Name</label>
           <input
@@ -64,14 +82,9 @@ const Update = () => {
           />
         </div>
 
-        <button type="submit" className="btn btn-primary mx-2">
+        <button type="submit" className="btn btn-primary">
           Update
         </button>
-        <Link to="/">
-          <button type="button" className="btn btn-secondary mx-3">
-            Back
-          </button>
-        </Link>
       </form>
     </>
   );

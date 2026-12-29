@@ -10,6 +10,10 @@ const Create = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!name.trim() || !email.trim()) {
+      alert("Please enter both Name and Email!");
+      return;
+    }
     try {
       await axios.post("https://69fae77488a7af0ecca7e85e.mockapi.io/crud", {
         name: name,
@@ -38,7 +42,7 @@ const Create = () => {
       <form
         onSubmit={handleSubmit}
         className="mx-auto"
-        style={{ maxWidth: "550px" }}
+        style={{ maxWidth: "750px" }}
       >
         <div className="mb-3">
           <label className="form-label">Name</label>
